@@ -390,6 +390,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .source-section { padding-top: 88px; padding-bottom: 100px; text-align: center; }
 .source-section .section-heading { margin-bottom: 24px; }
+.source-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .primary-button {
   display: inline-flex;
   min-height: 46px;
