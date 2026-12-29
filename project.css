@@ -159,12 +159,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .project-by { margin: 15px 0 0; color: rgba(246, 238, 248, 0.76); font: italic 17px/1.4 var(--display); letter-spacing: 0.06em; }
 .project-by span { color: var(--pale); font-weight: 700; }
 .hero-copy { max-width: 490px; margin: 18px auto 0; color: rgba(246, 238, 248, 0.65); font-size: 13px; line-height: 1.9; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 27px; }
 .hero-cta {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   gap: 13px;
-  margin-top: 27px;
   padding: 0 21px;
   border: 1px solid rgba(194, 142, 209, 0.53);
   border-radius: 999px;
@@ -390,7 +390,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .source-section { padding-top: 88px; padding-bottom: 100px; text-align: center; }
 .source-section .section-heading { margin-bottom: 24px; }
-.source-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .primary-button {
   display: inline-flex;
   min-height: 46px;
@@ -462,6 +461,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .campaign-title { font-size: clamp(48px, 13.2vw, 74px); letter-spacing: -0.055em; }
   .hero-subtitle { max-width: 300px; margin-right: auto; margin-left: auto; font-size: 11px; }
   .hero-copy { max-width: 340px; font-size: 12px; }
+  .hero-actions { flex-direction: column; align-items: center; gap: 10px; }
   .hero-bottomline { gap: 9px; font-size: 7px; letter-spacing: 0.12em; }
   .hero-branch { width: 142px; opacity: 0.67; }
   .branch-left { bottom: 4%; left: -44px; }
