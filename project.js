@@ -47,8 +47,20 @@
 
   function safePreview(value) {
     const text = String(value || "").trim();
-    if (/^assets\/previews\/[\w.-]+\.jpg$/.test(text)) return text;
+    if (/^assets\/previews\/[\w.-]+\.(?:jpe?g|png|webp|gif)$/i.test(text)) return text;
     return safeLink(text);
+  }
+
+  function projectPreviews(project) {
+    const values = [...(Array.isArray(project.previews) ? project.previews : []), project.preview];
+    return [...new Set(values.map(safePreview).filter(Boolean))];
+  }
+
+  function projectPriority(project) {
+    const hasPreview = projectPreviews(project).length > 0;
+    const hasLink = Boolean(safeLink(project.postLink));
+    if (hasPreview) return hasLink ? 0 : 1;
+    return hasLink ? 2 : 3;
   }
 
   function hasInvalidDate(value) {
@@ -117,13 +129,17 @@
 
   function matchingProjects() {
     const query = normalize(search.value);
-    return dataset.projects.filter((project) => {
+    const items = dataset.projects.filter((project) => {
       if (phase !== "all" && project.phase !== phase) return false;
       if (categoryFilter.value && project.category !== categoryFilter.value) return false;
       if (selectedCategory && project.category !== selectedCategory) return false;
       if (locationFilter.value && !rawLocations(project).includes(locationFilter.value)) return false;
       return !query || projectSearchText(project).includes(query);
     });
+    return items
+      .map((project, index) => ({ project, index, priority: projectPriority(project) }))
+      .sort((a, b) => a.priority - b.priority || a.index - b.index)
+      .map(({ project }) => project);
   }
 
   function cardMarkup(project) {
@@ -133,7 +149,7 @@
     const location = displayValue(project.location);
     const time = displayValue(project.time);
     const by = displayValue(project.by);
-    const preview = safePreview(project.previews?.[0] || project.preview);
+    const preview = projectPreviews(project)[0] || "";
     const dateFlag = hasInvalidDate(project.time) ? `<span class="verify-flag">Cần xác minh ngày</span>` : "";
     const creditMarkup = by.length > 120
       ? `<span class="credit-preview">${escapeHtml(by)}</span><button type="button" class="credit-more" data-open-detail="${escapeHtml(project.id)}">Xem thêm</button>`
@@ -188,7 +204,7 @@
     if (!project) return;
     document.querySelector("#dialog-eyebrow").textContent = `${project.phase === "gda" ? "GDA PROJECT" : "18TH BIRTHDAY"} · ${categoryLabels[project.category] || project.category}`;
     document.querySelector("#dialog-title").textContent = displayValue(project.title);
-    const previewImages = (project.previews || []).map(safePreview).filter(Boolean);
+    const previewImages = projectPreviews(project);
     const gallery = previewImages.length
       ? `<div class="dialog-gallery" aria-label="Ảnh preview nguồn">${previewImages.map((src, index) => `<figure><img src="${escapeHtml(src)}" alt="Ảnh preview ${index + 1} của project" loading="eager" decoding="async" /></figure>`).join("")}</div>`
       : "";
